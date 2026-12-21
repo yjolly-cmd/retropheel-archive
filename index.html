@@ -212,7 +212,7 @@ const W=[74,66,70,60,64,58,70,56,62];
 
 function home(){
   document.title='레트로필 책 아카이브';
-  top.innerHTML=`<p class="mark">레트로필 아카이브</p><p class="sub">영상마다 참고한 책. 프로젝트를 누르면 책장이 열리고, 책등을 누르면 그 책의 요약이 보입니다.</p>`;
+  top.innerHTML=`<p class="mark">레트로 아카이브</p><p class="sub">영상마다 참고한 책. 프로젝트를 누르면 책장이 열리고, 책등을 누르면 그 책의 요약이 보입니다.</p>`;
   main.innerHTML=`<section class="band"><div class="wrap grid">${P.map(p=>`
     <a class="card" href="#${p.id}"><span class="d">${esc(p.date)}</span><h3>${esc(p.title)}</h3><p>${esc(p.who)} · 책 ${p.books.length}권</p>
     <span class="mini" aria-hidden="true">${p.books.map((b,i)=>`<i class="r-${b.role}" style="width:${W[i%9]/3}px;height:${H[i%9]/3}px"></i>`).join('')}</span></a>`).join('')}
@@ -222,7 +222,7 @@ function home(){
 function project(p,bid){
   const b=p.books.find(x=>x.id===bid);
   document.title=(b?b.title+' · ':'')+p.title;
-  top.innerHTML=`<nav class="crumb"><a href="#">레트로필 아카이브</a><span>›</span><span>${esc(p.date)}</span></nav>
+  top.innerHTML=`<nav class="crumb"><a href="#">레트로 아카이브</a><span>›</span><span>${esc(p.date)}</span></nav>
    <div class="ph"><h2>${esc(p.title)}</h2></div>
    <div class="meta"><span><b>${esc(p.date)}</b></span><span>${esc(p.who)}</span><span>책 ${p.books.length}권</span></div>`;
   const shelf=`<div class="shelf" role="list">${p.books.map((x,i)=>`
